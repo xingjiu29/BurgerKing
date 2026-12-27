@@ -1,0 +1,13 @@
+#!name = 汉堡王中国去广告
+#!desc = 移除弹窗广告、首页顶部轮播、首页国王卡推广横幅、首页热门活动卡片、首页活动浮窗/新人专享券/推广通知条、优惠页顶部推广横幅、点餐页顶部推广横幅与弹窗广告、点餐券包横幅与搜索热词、订单详情页与支付页广告及商城页国王卡横幅
+#!author = 杏九
+#!homepage = https://t.me/XinG9102
+#!tag = 去广告
+
+^https?:\/\/k8s-log-ca01611ad81414ceeb6e7da0916de6f6b\.cn-shanghai\.log\.aliyuncs\.com\/logstores\/prod_mini_tracking\/track url reject-200
+^https?:\/\/bdp-api\.bkchina\.cn\/miniprogram\/(?:homePagePopupAds|headBackgroundImages|benefitCards|popularActivityZones|activityEntrances|messageNotifications|promoPageDecorations|menuPageDecorations|voucherPackageBannerSettings|orderDetailPageBanners|orderDetailPopupAdvertisements|paymentPageBanners|hotWords)\/action\/queryList url script-response-body https://raw.githubusercontent.com/xingjiu29/BurgerKing/refs/heads/main/BurgerKing.js
+^https?:\/\/bdp-api\.bkchina\.cn\/miniprogram\/(?:newVipExclusiveCoupons\/action\/queryCouponsList|menuPageSearchWords\/action\/queryOne) url script-response-body https://raw.githubusercontent.com/xingjiu29/BurgerKing/refs/heads/main/BurgerKing.js
+^https?:\/\/bdp-cdn\.bkchina\.cn\/mpstatic\/homeStatic\/(?:homePagePopupAds|headBackgroundImages\d*|benefitCards|popularActivityZones\d*|activityEntrances\d*|messageNotifications|newVipExclusiveCoupons|couponcenterbanner\d*|orderDetailPopup)\.json url script-response-body https://raw.githubusercontent.com/xingjiu29/BurgerKing/refs/heads/main/BurgerKing.js
+^https?:\/\/saas\.e-pointchina\.com\.cn\/shop\/base\/serv\/banner\/list url script-response-body https://raw.githubusercontent.com/xingjiu29/BurgerKing/refs/heads/main/BurgerKing.js
+
+hostname = bdp-api.bkchina.cn, bdp-cdn.bkchina.cn, saas.e-pointchina.com.cn, k8s-log-ca01611ad81414ceeb6e7da0916de6f6b.cn-shanghai.log.aliyuncs.com
